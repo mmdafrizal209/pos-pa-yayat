@@ -4,6 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
+// Pastikan class ini bernama CreateMembersTable
 return new class extends Migration
 {
     /**
@@ -11,13 +12,12 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // Pastikan Anda menggunakan Schema::create('members', ...)
         Schema::create('members', function (Blueprint $table) {
-            $table->id();
-            $table->string("name");
-            $table->string("address");
-            $table->string("email");
-            $table->string("phone_number");
-            $table->enum('status',[0,1]);
+            $table->id(); // Kunci primer (Pastikan ini ada!)
+            // Tambahkan kolom lain untuk tabel members
+            // $table->string('nama');
+            // $table->string('alamat')->nullable();
             $table->timestamps();
         });
     }
